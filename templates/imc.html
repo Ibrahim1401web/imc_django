@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>IMC Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; }
+        h1 { color: #2c3e50; }
+        input { padding: 8px; margin: 5px 0; width: 100%; }
+        button { background: #2c3e50; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        .result { background: #ecf0f1; padding: 15px; margin-top: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>BMI / IMC Calculator</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Gewicht (kg):</label>
+        <input type="number" name="poids" step="0.1" required>
+        <label>Lengte (m):</label>
+        <input type="number" name="taille" step="0.01" required>
+        <button type="submit">Bereken</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Resultaat:</h2>
+        <p><strong>IMC waarde:</strong> {{ result }}</p>
+        <p><strong>Categorie:</strong> {{ categorie }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
